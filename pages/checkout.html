@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151719" />
+
+    <title>Checkout — Webcam Store</title>
+
+    <link rel="stylesheet" href="../css/storefront.css" />
+    <link rel="stylesheet" href="../css/checkout.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <script src="../js/page-transition.js" defer></script>
+  </head>
+
+  <body class="page-transition">
+    <!-- Checkout Header -->
+    <header class="checkout-header">
+      <div class="wrap header-main">
+        <!-- Brand -->
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 36 36">
+              <path d="M7 13h22l-2 17H9L7 13Z" fill="currentColor" />
+
+              <path
+                d="M13 14V9a5 5 0 0 1 10 0v5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+
+              <path
+                d="m14 22 3 3 6-7"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+
+          <span class="brand-name">webcam<span> store</span></span>
+        </a>
+
+        <!-- Secure Checkout Note -->
+        <span class="secure-note">
+          <span>▣</span>
+          A safe, happy checkout
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Checkout -->
+    <main class="checkout-page">
+      <div class="wrap">
+        <!-- Checkout Title -->
+        <div class="checkout-title">
+          <div class="eyebrow">
+            <span class="spark">✦</span>
+            ALMOST YOURS
+          </div>
+
+          <h1>Let’s get it to you.</h1>
+
+          <p>Just a few details and your good finds are on their way.</p>
+        </div>
+
+        <!-- Checkout Layout -->
+        <div class="checkout-layout" id="checkout-layout">
+          <!-- Checkout Form -->
+          <form class="checkout-form" id="checkout-form">
+            <!-- Step 1: Delivery Information -->
+            <section class="checkout-card">
+              <h2>
+                <span class="step-num">1</span>
+                Where should we deliver?
+              </h2>
+
+              <!-- Delivery Fields -->
+              <div class="field-grid">
+                <!-- First Name -->
+                <div class="field">
+                  <label for="first-name"> First name * </label>
+
+                  <input
+                    id="first-name"
+                    name="firstName"
+                    autocomplete="given-name"
+                    placeholder="e.g. Alex"
+                    required
+                  />
+                </div>
+
+                <!-- Last Name -->
+                <div class="field">
+                  <label for="last-name"> Last name * </label>
+
+                  <input
+                    id="last-name"
+                    name="lastName"
+                    autocomplete="family-name"
+                    placeholder="e.g. Santos"
+                    required
+                  />
+                </div>
+
+                <!-- Email Address -->
+                <div class="field">
+                  <label for="email"> Email address * </label>
+
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="alex@email.com"
+                    required
+                  />
+                </div>
+
+                <!-- Mobile Number -->
+                <div class="field">
+                  <label for="phone"> Mobile number * </label>
+
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="09XX XXX XXXX"
+                    pattern="[0-9+() -]{7,20}"
+                    required
+                  />
+                </div>
+
+                <!-- Complete Address -->
+                <div class="field full">
+                  <label for="address">
+                    House number, street, barangay *
+                  </label>
+
+                  <input
+                    id="address"
+                    name="address"
+                    autocomplete="street-address"
+                    placeholder="House / unit no., street, barangay"
+                    required
+                  />
+                </div>
+
+                <!-- City / Municipality -->
+                <div class="field">
+                  <label for="city"> City / municipality * </label>
+
+                  <input
+                    id="city"
+                    name="city"
+                    autocomplete="address-level2"
+                    placeholder="Quezon City"
+                    required
+                  />
+                </div>
+
+                <!-- Province / Region -->
+                <div class="field">
+                  <label for="region"> Province / region * </label>
+
+                  <select id="region" name="region" required>
+                    <option value="">Choose your region</option>
+
+                    <option>Metro Manila</option>
+                    <option>Central Luzon</option>
+                    <option>Calabarzon</option>
+                    <option>Central Visayas</option>
+                    <option>Western Visayas</option>
+                    <option>Central Mindanao</option>
+                    <option>Davao Region</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <!-- Postal Code -->
+                <div class="field">
+                  <label for="postal"> Postal code * </label>
+
+                  <input
+                    id="postal"
+                    name="postal"
+                    inputmode="numeric"
+                    autocomplete="postal-code"
+                    placeholder="1100"
+                    pattern="[0-9]{4}"
+                    required
+                  />
+                </div>
+
+                <!-- Nearest Landmark -->
+                <div class="field">
+                  <label for="landmark">
+                    Nearest landmark
+                    <span style="font-weight: 400; color: #999">
+                      (optional)
+                    </span>
+                  </label>
+
+                  <input
+                    id="landmark"
+                    name="landmark"
+                    placeholder="A nearby shop or building"
+                  />
+                </div>
+
+                <!-- Delivery Note -->
+                <div class="field full">
+                  <label for="notes">
+                    Delivery note
+                    <span style="font-weight: 400; color: #999">
+                      (optional)
+                    </span>
+                  </label>
+
+                  <textarea
+                    id="notes"
+                    name="notes"
+                    placeholder="Anything that helps us find your door?"
+                  ></textarea>
+                </div>
+              </div>
+            </section>
+
+            <!-- Step 2: Payment Method -->
+            <section class="checkout-card">
+              <h2>
+                <span class="step-num">2</span>
+                How would you like to pay?
+              </h2>
+
+              <!-- Payment Options -->
+              <div class="payment-options">
+                <!-- Cash on Delivery -->
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="cod" checked />
+
+                  <span>
+                    <b>Cash on delivery</b>
+
+                    <small> Pay when your parcel arrives </small>
+                  </span>
+                </label>
+
+                <!-- Credit or Debit Card -->
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="card" />
+
+                  <span>
+                    <b>Credit or debit card</b>
+
+                    <small> Visa, Mastercard &amp; more </small>
+                  </span>
+                </label>
+
+                <!-- E-Wallet -->
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="wallet" />
+
+                  <span>
+                    <b>E-wallet</b>
+
+                    <small> GCash, Maya &amp; more </small>
+                  </span>
+                </label>
+
+                <!-- Online Banking -->
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="bank" />
+
+                  <span>
+                    <b>Online banking</b>
+
+                    <small> Pay securely via your bank </small>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Card Details -->
+              <div class="field-grid card-details" id="card-details">
+                <!-- Card Number -->
+                <div class="field full">
+                  <label for="card-number"> Card number </label>
+
+                  <input
+                    id="card-number"
+                    inputmode="numeric"
+                    autocomplete="cc-number"
+                    placeholder="0000 0000 0000 0000"
+                    pattern="[0-9 ]{12,23}"
+                  />
+                </div>
+
+                <!-- Expiry Date -->
+                <div class="field">
+                  <label for="card-expiry"> Expiry date </label>
+
+                  <input
+                    id="card-expiry"
+                    autocomplete="cc-exp"
+                    placeholder="MM / YY"
+                  />
+                </div>
+
+                <!-- Security Code -->
+                <div class="field">
+                  <label for="card-cvc"> Security code </label>
+
+                  <input
+                    id="card-cvc"
+                    inputmode="numeric"
+                    autocomplete="cc-csc"
+                    placeholder="CVC"
+                  />
+                </div>
+              </div>
+
+              <!-- Form Error -->
+              <p class="form-error" id="form-error">
+                Please add all required card details to continue.
+              </p>
+
+              <!-- Place Order Button -->
+              <button type="submit" class="button place-order">
+                Place my order
+                <span>↗</span>
+              </button>
+
+              <!-- Checkout Disclaimer -->
+              <p class="checkout-fine">
+                By placing your order, you agree to our shop’s terms. This demo
+                doesn’t process real payments.
+              </p>
+            </section>
+          </form>
+
+          <!-- Order Summary -->
+          <aside class="order-card">
+            <!-- Order Summary Header -->
+            <h2>
+              Your little haul
+
+              <a class="edit-cart" href="../index.html"> Edit cart </a>
+            </h2>
+
+            <!-- Order Items -->
+            <div class="order-items" id="order-items"></div>
+
+            <!-- Order Summary Details -->
+            <div class="order-summary">
+              <!-- Subtotal -->
+              <div class="summary-line">
+                <span>Subtotal</span>
+
+                <b id="order-subtotal"> ₱0.00 </b>
+              </div>
+
+              <!-- Shipping -->
+              <div class="summary-line">
+                <span>Shipping</span>
+
+                <b id="order-shipping"> ₱0.00 </b>
+              </div>
+
+              <!-- Total -->
+              <div class="summary-line total">
+                <span>Total</span>
+
+                <b id="order-total"> ₱0.00 </b>
+              </div>
+            </div>
+
+            <!-- Free Shipping Notice -->
+            <div class="order-free-note" id="free-note">
+              ✦ Free shipping on orders over ₱999
+            </div>
+          </aside>
+        </div>
+
+        <!-- Order Success Screen -->
+        <div class="success-screen" id="success-screen" hidden></div>
+      </div>
+    </main>
+
+    <!-- JavaScript Files -->
+    <script src="../js/products.js"></script>
+    <script src="../js/checkout.js"></script>
+  </body>
+</html>

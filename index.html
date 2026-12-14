@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151719" />
+    <meta
+      name="description"
+      content="Find your next favorite thing at Webcam Store."
+    />
+
+    <title>Webcam Store — Find your next favorite</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/storefront.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script src="js/page-transition.js" defer></script>
+  </head>
+
+  <body class="page-transition">
+    <!-- Top Announcement -->
+    <div class="topline">
+      <div class="wrap top-inner">
+        <span>
+          Welcome to Webcam Store
+          <b>·</b>
+          Get ₱100 off your first order
+        </span>
+
+        <div>
+          <a href="#help">Help center</a>
+          <i></i>
+
+          <a href="#seller">Find your next favorite</a>
+          <i></i>
+
+          <span>🌞 &nbsp;Sunny deals, every day</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="wrap header-main">
+        <!-- Brand -->
+        <a class="brand" href="index.html" aria-label="Webcam Store home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M7 13h22l-2 17H9L7 13Z" fill="currentColor" />
+
+              <path
+                d="M13 14V9a5 5 0 0 1 10 0v5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+
+              <path
+                d="m14 22 3 3 6-7"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+
+          <span class="brand-name">webcam<span> store</span></span>
+        </a>
+
+        <!-- Search Area -->
+        <div class="search-area">
+          <form id="search-form" class="search-box">
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search for anything you love..."
+              aria-label="Search products"
+            />
+
+            <button type="submit" aria-label="Search">
+              <svg viewBox="0 0 24 24">
+                <circle cx="10.8" cy="10.8" r="6.8" />
+                <path d="m16 16 5 5" />
+              </svg>
+            </button>
+          </form>
+
+        </div>
+
+        <!-- Shopping Cart Button -->
+        <button
+          class="header-cart"
+          id="cart-open"
+          aria-label="Open shopping cart"
+        >
+          <span class="cart-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 4h2l2.3 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"
+              />
+              <circle cx="10" cy="21" r="1" />
+              <circle cx="18" cy="21" r="1" />
+            </svg>
+
+            <b class="cart-count" id="cart-count">0</b>
+          </span>
+
+          <span class="cart-label">My cart</span>
+        </button>
+      </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section class="wrap hero">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="spark">✦</span>
+            WEBCAMS FOR EVERY DAY
+          </div>
+
+          <h1>
+            Look sharp.<br />
+            Sound clear.<br />
+            Stay <em>connected.</em>
+          </h1>
+
+          <p>
+            Webcams and video essentials for clearer classes, smoother calls,
+            and better streams.
+          </p>
+
+          <a class="button button-dark" href="#products">
+            Shop webcams
+            <span>↗</span>
+          </a>
+
+          <div class="hero-foot">
+            <span>
+              <b>✳</b>
+              Plug-and-play setup
+            </span>
+
+            <span>
+              <b>✳</b>
+              Clear video for every call
+            </span>
+          </div>
+        </div>
+
+        <!-- Webcam image carousel -->
+        <div class="hero-visual" id="hero-carousel" aria-label="Featured webcams">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+
+          <div class="hero-bubble bubble-top">
+            see every detail<br />
+            feel more connected
+            <span>♡</span>
+          </div>
+
+          <img class="hero-slide-image is-active"
+            src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1100&q=85"
+            alt="A close-up digital camera for high-quality video calls and streams"
+            data-caption="READY FOR EVERY CALL" />
+          <img class="hero-slide-image"
+            src="https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?auto=format&fit=crop&w=1100&q=85"
+            alt="A camera lens ready for a video or streaming setup"
+            data-caption="WORK, CLASS, CONNECT" />
+          <img class="hero-slide-image"
+            src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1100&q=85"
+            alt="A compact camera for recording and sharing video"
+            data-caption="UPGRADE YOUR VIDEO" />
+
+          <div class="hero-sticker">
+            LOOK<br />
+            SHARP<br />
+            <span>EVERY CALL</span>
+          </div>
+
+          <div class="hero-caption" aria-live="polite">
+            <span id="hero-slide-count">01 / 03</span>
+            <span id="hero-slide-caption">READY FOR EVERY CALL</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shopping Benefits -->
+      <section class="wrap perks" aria-label="Shopping benefits">
+        <div class="perk">
+          <span class="perk-icon peach">↗</span>
+
+          <span>
+            <b>Free shipping</b>
+            <small>On orders over ₱999</small>
+          </span>
+        </div>
+
+        <div class="perk">
+          <span class="perk-icon lavender">♡</span>
+
+          <span>
+            <b>Made for your day</b>
+            <small>Thoughtful things, always</small>
+          </span>
+        </div>
+
+        <div class="perk">
+          <span class="perk-icon mint">↺</span>
+
+          <span>
+            <b>Easy returns</b>
+            <small>7-day return window</small>
+          </span>
+        </div>
+
+        <div class="perk">
+          <span class="perk-icon yellow">⌑</span>
+
+          <span>
+            <b>Pay your way</b>
+            <small>Cash on delivery available</small>
+          </span>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <section class="wrap shop-section" id="products">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">
+              <span class="spark">✳</span>
+              LITTLE THINGS, BIG LOVE
+            </div>
+
+            <h2>Today’s good finds<span class="heading-dot">.</span></h2>
+
+            <p>Handpicked favorites to make your everyday a little brighter.</p>
+          </div>
+
+          <a class="text-link" href="#products" id="view-all">
+            See all finds
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="filter-row">
+          <!-- Sorting -->
+          <label class="sort-wrap">
+            <span>Sort:</span>
+
+            <select id="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+        <!-- No Results -->
+        <div class="no-results" id="no-results" hidden>
+          <span>☁</span>
+
+          <b>No little things found</b>
+
+          <p>Try a different search.</p>
+
+          <button class="button button-dark" id="clear-search">
+            Show all finds
+          </button>
+        </div>
+      </section>
+
+      <!-- Newsletter Section -->
+      <section class="wrap newsletter">
+        <div class="newsletter-art">
+          ✳
+          <span>♡</span>
+        </div>
+
+        <div>
+          <div class="eyebrow">A LITTLE NOTE FROM US</div>
+
+          <h2>Good things in your inbox.</h2>
+
+          <p>
+            New finds, small joys, and a first-order treat. No noise, promise.
+          </p>
+        </div>
+
+        <!-- Newsletter Form -->
+        <form id="newsletter-form">
+          <label class="sr-only" for="newsletter-email"> Email address </label>
+
+          <input
+            id="newsletter-email"
+            type="email"
+            placeholder="Your email address"
+            required
+          />
+
+          <button type="submit">
+            Count me in
+            <span>↗</span>
+          </button>
+
+          <small id="newsletter-message">
+            A little treat: ₱100 off your first order.
+          </small>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="wrap footer-main">
+        <!-- Footer About -->
+        <div class="footer-about">
+          <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark">
+              <svg viewBox="0 0 36 36">
+                <path d="M7 13h22l-2 17H9L7 13Z" fill="currentColor" />
+
+                <path
+                  d="M13 14V9a5 5 0 0 1 10 0v5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+
+                <path
+                  d="m14 22 3 3 6-7"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+
+            <span class="brand-name">webcam<span> store</span></span>
+          </a>
+
+          <p>Making room for the things that make your day.</p>
+
+          <span class="socials">
+            ig &nbsp; ✦ &nbsp; fb &nbsp; ✦ &nbsp; tt
+          </span>
+        </div>
+
+        <!-- Explore Links -->
+        <div class="footer-col">
+          <b>Explore</b>
+
+          <a href="#products">All finds</a>
+
+          <a href="#products" data-search="new"> New this week </a>
+
+          <a href="#products" data-search="gift"> Gift ideas </a>
+        </div>
+
+        <!-- Help Links -->
+        <div class="footer-col">
+          <b>Here to help</b>
+
+          <a href="#help">Shipping &amp; returns</a>
+
+          <a href="#help">FAQs</a>
+
+          <a href="#help">Contact us</a>
+        </div>
+
+        <!-- Brand Promise -->
+        <div class="footer-col">
+          <b>Our little promise</b>
+
+          <p>
+            Good finds. Fair prices.<br />
+            A little more joy in your day.
+          </p>
+
+          <span class="footer-heart"> Made with ♡ in the Philippines </span>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="wrap footer-bottom">
+        <span> © 2025 Webcam Store. A little good goes a long way. </span>
+
+        <span>
+          Privacy &nbsp; · &nbsp; Terms &nbsp; · &nbsp; 🇵🇭 &nbsp; PHP ₱
+        </span>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Shopping Cart Drawer Background -->
+    <div class="drawer-scrim" id="drawer-scrim"></div>
+
+    <!-- Shopping Cart Drawer -->
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      aria-label="Shopping cart"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      inert
+    >
+      <!-- Drawer Header -->
+      <div class="drawer-head">
+        <div>
+          <div class="eyebrow">YOUR GOOD FINDS</div>
+
+          <h2>
+            Your cart
+            <span class="drawer-count" id="drawer-count">(0)</span>
+          </h2>
+        </div>
+
+        <button class="icon-button" id="cart-close" aria-label="Close cart">
+          ×
+        </button>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="cart-items" id="cart-items"></div>
+
+      <!-- Empty Cart -->
+      <div class="cart-empty" id="cart-empty">
+        <span>🛍</span>
+
+        <b>A little room for something good.</b>
+
+        <p>Your cart is waiting for its first find.</p>
+
+        <button class="button button-dark" id="continue-shopping">
+          Explore good finds
+        </button>
+      </div>
+
+      <!-- Drawer Bottom -->
+      <div class="drawer-bottom" id="drawer-bottom">
+        <div class="shipping-progress">
+          <span>✦</span>
+
+          <span id="shipping-copy"> You’re ₱999 away from free shipping! </span>
+        </div>
+
+        <!-- Subtotal -->
+        <div class="subtotal-line">
+          <span>Subtotal</span>
+
+          <b id="cart-subtotal">₱0.00</b>
+        </div>
+
+        <small class="shipping-note">
+          Shipping &amp; discounts calculated at checkout.
+        </small>
+
+        <!-- Checkout Button -->
+        <a href="pages/checkout.html" class="button checkout-button">
+          Continue to checkout
+          <span>↗</span>
+        </a>
+
+        <!-- Keep Shopping -->
+        <button class="keep-shopping" id="keep-shopping">Keep browsing</button>
+      </div>
+    </aside>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+      <button class="product-dialog-close" type="button" data-dialog-close aria-label="Close product details">×</button>
+      <div id="product-detail-content"></div>
+    </dialog>
+
+    <!-- JavaScript Files -->
+  <script src="js/products.js"></script>
+  <script src="js/hero-carousel.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

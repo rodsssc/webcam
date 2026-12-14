@@ -1,0 +1,216 @@
+/* Black and white palette, with a light page background */
+:root {
+  color-scheme: light;
+  --orange: #181818;
+  --orange-dark: #333;
+  --ink: #171717;
+  --muted: #777;
+  --line: #e6e6e6;
+  --cream: #f7f7f7;
+  --green: #222;
+}
+body,
+.site-header,
+.checkout-header,
+.cart-drawer {
+  background: #fff;
+  color: #171717;
+}
+.topline {
+  background: #f4f4f4;
+  color: #666;
+}
+.top-inner i {
+  background: #d8d8d8;
+}
+.site-header,
+.checkout-header {
+  border-color: #e8e8e8;
+}
+.search-box {
+  border-color: #ddd;
+}
+.search-box:focus-within {
+  box-shadow: 0 0 0 3px #11111112;
+}
+.search-box button,
+.checkout-button,
+.place-order,
+.newsletter form button {
+  background: #171717;
+  color: #fff;
+}
+.search-box button:hover,
+.checkout-button:hover,
+.place-order:hover,
+.newsletter form button:hover {
+  background: #393939;
+}
+.cart-count {
+  background: #171717;
+  color: #fff;
+  border-color: #fff;
+}
+.category-link {
+  color: #707070;
+}
+.category-link.active,
+.category-link:hover {
+  color: #171717;
+}
+.category-link.active:after {
+  background: #171717;
+}
+.hero {
+  background: #f3f3f3;
+}
+.hero-copy > p,
+.section-heading p,
+.newsletter p {
+  color: #737373;
+}
+.hero-orbit {
+  border-color: #ddd;
+}
+.hero-bubble {
+  background: #fff;
+  color: #333;
+}
+.hero-sticker {
+  background: #222;
+  color: #fff;
+}
+.perks,
+.checkout-card,
+.order-card {
+  background: #fff;
+  border-color: #e6e6e6;
+}
+.peach,
+.lavender,
+.mint,
+.yellow {
+  background: #f1f1f1;
+  color: #333;
+}
+.perk small,
+.product-category,
+.product-meta {
+  color: #858585;
+}
+.filter-pill,
+.sort-wrap select,
+.add-button {
+  background: #fff;
+  color: #333;
+  border-color: #ddd;
+}
+.filter-pill:hover,
+.filter-pill.selected {
+  background: #222;
+  border-color: #222;
+  color: #fff;
+}
+.product-image {
+  background: #f3f3f3;
+}
+.product-badge,
+.wish-button {
+  background: #ffffffed;
+  color: #333;
+}
+.wish-button:hover,
+.wish-button.liked {
+  color: #111;
+}
+.add-button:hover {
+  background: #222;
+  border-color: #222;
+  color: #fff;
+}
+.newsletter {
+  background: #f1f1f1;
+}
+.newsletter input,
+.field input,
+.field select,
+.field textarea {
+  background: #fff;
+  color: #171717;
+  border-color: #ddd;
+}
+.footer-col,
+.footer-about > p,
+.footer-col p,
+.footer-bottom {
+  color: #777;
+}
+.toast {
+  background: #171717;
+  color: #fff;
+}
+.drawer-scrim {
+  background: #0007;
+}
+.cart-drawer {
+  background: #fff;
+  color: #171717;
+}
+.drawer-head,
+.cart-line,
+.drawer-bottom {
+  border-color: #e6e6e6;
+}
+.icon-button,
+.qty-control button {
+  background: #f4f4f4;
+  color: #222;
+  border-color: #ddd;
+}
+.shipping-progress {
+  background: #f3f3f3;
+  color: #4f4f4f;
+}
+.payment-option {
+  border-color: #ddd;
+}
+.payment-option:has(input:checked) {
+  border-color: #222;
+  background: #f7f7f7;
+}
+.payment-option input {
+  accent-color: #222;
+}
+.step-num {
+  background: #f0f0f0;
+  color: #222;
+}
+.field label {
+  color: #444;
+}
+.order-free-note {
+  background: #f2f2f2;
+  color: #555;
+}
+.checkout-page {
+  background: #f7f7f7;
+}
+.success-icon {
+  background: #ededed;
+  color: #333;
+}
+.order-number {
+  background: #f4f4f4;
+}
+.button-dark {
+  background: #171717;
+  color: #fff;
+}
+.button-dark:hover {
+  background: #393939;
+}
+@media (max-width: 620px) {
+  .site-header .header-main {
+    background: #fff;
+  }
+}
