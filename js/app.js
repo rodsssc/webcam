@@ -57,8 +57,6 @@
   const cartItems = document.getElementById("cart-items");
   const empty = document.getElementById("cart-empty");
   const bottom = document.getElementById("drawer-bottom");
-  const productDialog = document.getElementById("product-dialog");
-  const productDetailContent = document.getElementById("product-detail-content");
 
   const toastEl = document.getElementById("toast");
 
@@ -228,13 +226,6 @@
       });
     });
 
-    grid.querySelectorAll("[data-view]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const product = products.find((item) => item.id === Number(button.dataset.view));
-        if (product) showProduct(product);
-      });
-    });
-
     // Wishlist Events
     grid.querySelectorAll("[data-wish]").forEach((b) => {
       b.addEventListener("click", () => {
@@ -249,38 +240,6 @@
         );
       });
     });
-  }
-
-  // Show Product Details
-  function showProduct(product) {
-    if (!productDialog || !productDetailContent) return;
-
-    productDetailContent.innerHTML = `
-      <div class="product-detail-layout">
-        <div class="product-detail-image">
-          <img src="${product.image}" alt="${product.name}" />
-        </div>
-        <div class="product-detail-copy">
-          <div class="product-category">${product.category}</div>
-          <span class="product-detail-badge">${product.badge}</span>
-          <h2 id="product-dialog-title">${product.name}</h2>
-          <div class="product-meta"><span class="stars">★★★★★</span><span>${product.rating}</span><span class="dot">·</span><span>${product.sold.toLocaleString()} sold</span></div>
-          <p>${product.description || "Get a clearer picture for video calls, online classes, and live streams with this webcam and camera pick."}</p>
-          <div class="product-detail-price"><strong>${money(product.price)}</strong><del>${money(product.oldPrice)}</del></div>
-          <button class="button product-detail-add" type="button" data-modal-add="${product.id}">Add to cart <span>＋</span></button>
-        </div>
-      </div>`;
-
-    const detailImage = productDetailContent.querySelector(".product-detail-image img");
-    const imageFrame = detailImage.parentElement;
-    loadCatalogImage(detailImage, imageFrame);
-
-    productDetailContent.querySelector("[data-modal-add]").addEventListener("click", () => {
-      productDialog.close();
-      add(product.id);
-    });
-
-    productDialog.showModal();
   }
 
   // Add Product to Cart
@@ -474,6 +433,10 @@
 
   cartCloseButton?.addEventListener("click", () => setDrawer(false));
 
+  window.addEventListener("webcam-store:add-to-cart", (event) => {
+    add(Number(event.detail?.id));
+  });
+
   scrim?.addEventListener("click", () => setDrawer(false));
 
   document
@@ -483,11 +446,6 @@
   document
     .getElementById("keep-shopping")
     ?.addEventListener("click", () => setDrawer(false));
-
-  productDialog?.querySelector("[data-dialog-close]")?.addEventListener("click", () => productDialog.close());
-  productDialog?.addEventListener("click", (event) => {
-    if (event.target === productDialog) productDialog.close();
-  });
 
   // Close Drawer with Escape Key
   document.addEventListener("keydown", (e) => {

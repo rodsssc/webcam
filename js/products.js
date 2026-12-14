@@ -31,7 +31,7 @@ window.PRODUCTS = [
     sold: 520,
     badge: "LITTLE FAVORITE",
     image:
-      "https://images.unsplash.com/photo-1673679516875-ed7567de8186?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1626581806599-d12b0bbd4225?auto=format&fit=crop&w=700&q=82",
   },
   {
     id: 3,
@@ -42,9 +42,9 @@ window.PRODUCTS = [
     rating: 4.9,
     reviews: 203,
     sold: 1100,
-    badge: "SKIN LOVE",
+    badge: "WIDE ANGLE",
     image:
-      "https://images.unsplash.com/photo-1764664035187-e89b27d54c7b?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1763905180930-892ee8d37ea6?auto=format&fit=crop&w=700&q=82",
   },
   {
     id: 4,
@@ -55,22 +55,22 @@ window.PRODUCTS = [
     rating: 4.7,
     reviews: 92,
     sold: 610,
-    badge: "EASY EVERYDAY",
+    badge: "PRIVACY COVER",
     image:
-      "https://images.unsplash.com/photo-1748667955709-d2f4ed0f06d4?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1715869618915-a7bf6608d4c3?auto=format&fit=crop&w=700&q=82",
   },
   {
     id: 5,
-    name: "Mirrorless Camera for Streaming",
-    category: "Cameras",
+    name: "4K Webcam with Auto Framing",
+    category: "Webcams",
     price: 3299,
     oldPrice: 3899,
     rating: 4.8,
     reviews: 64,
     sold: 310,
-    badge: "MAKING MEMORIES",
+    badge: "PRO STREAMING",
     image:
-      "https://images.unsplash.com/photo-1774712029942-285e1559409b?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1650017067760-f115df08b271?auto=format&fit=crop&w=700&q=82",
   },
   {
     id: 6,
@@ -81,61 +81,61 @@ window.PRODUCTS = [
     rating: 4.9,
     reviews: 155,
     sold: 940,
-    badge: "SMALL BATCH",
+    badge: "CLASSROOM PICK",
     image:
-      "https://images.unsplash.com/photo-1557701491-7bdb1098123d?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1724343025504-3afb6d67566b?auto=format&fit=crop&w=700&q=82",
   },
   {
     id: 7,
-    name: "PTZ Conference Camera",
-    category: "Cameras",
+    name: "PTZ Conference Webcam with Remote",
+    category: "Webcams",
     price: 1190,
     oldPrice: 1490,
     rating: 4.8,
     reviews: 48,
     sold: 280,
-    badge: "WARM & COZY",
+    badge: "CONFERENCE READY",
     image:
-      "https://images.unsplash.com/photo-1764162051479-234a045fcb16?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1650017069174-341a368606a0?auto=format&fit=crop&w=700&q=82",
   },
   {
     id: 8,
-    name: "4K Action Camera",
-    category: "Cameras",
+    name: "4K HDR Webcam",
+    category: "Webcams",
     price: 299,
     oldPrice: 399,
     rating: 4.7,
     reviews: 311,
     sold: 1700,
-    badge: "CULT FAVORITE",
+    badge: "SHARP 4K",
     image:
-      "https://images.unsplash.com/photo-1692188491955-8b5e09e82178?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1650017069118-2ebf45880fbf?auto=format&fit=crop&w=700&q=82",
   },
   {
     id: 9,
-    name: "Vlogging Digital Camera",
-    category: "Cameras",
+    name: "Webcam with Adjustable Tripod",
+    category: "Webcams",
     price: 1590,
     oldPrice: 1990,
     rating: 4.8,
     reviews: 105,
     sold: 730,
-    badge: "MADE TO MOVE",
+    badge: "TRIPOD INCLUDED",
     image:
-      "https://images.unsplash.com/photo-1768797767742-353a378404b8?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1694660857079-4f78ab126a59?auto=format&fit=crop&w=700&q=82",
   },
   {
     id: 10,
-    name: "USB Streaming Camera",
-    category: "Cameras",
+    name: "Logitech StreamCam Webcam",
+    category: "Webcams",
     price: 350,
     oldPrice: 420,
     rating: 4.9,
     reviews: 83,
     sold: 490,
-    badge: "PANTRY JOY",
+    badge: "SMOOTH STREAMING",
     image:
-      "https://images.unsplash.com/photo-1650654561494-50e4bd25452a?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1658266907957-fd3015db6f0c?auto=format&fit=crop&w=700&q=82",
   },
   {
     id: 11,
@@ -146,9 +146,9 @@ window.PRODUCTS = [
     rating: 4.6,
     reviews: 57,
     sold: 390,
-    badge: "GOOD VIBRATIONS",
+    badge: "STREAMER FAVORITE",
     image:
-      "https://images.unsplash.com/photo-1614030126586-1fe39b6a9c56?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1764664035187-e89b27d54c7b?auto=format&fit=crop&w=700&q=82",
   },
   {
     id: 12,
@@ -159,16 +159,16 @@ window.PRODUCTS = [
     rating: 4.9,
     reviews: 119,
     sold: 660,
-    badge: "GIFTABLE",
+    badge: "EASY SETUP",
     image:
-      "https://images.unsplash.com/photo-1757845366142-e5929f71c7bb?auto=format&fit=crop&w=700&q=82",
+      "https://images.unsplash.com/photo-1673679516875-ed7567de8186?auto=format&fit=crop&w=700&q=82",
   },
 ];
 
-// Known-good camera photos used automatically if a product photo fails to load.
+// Webcam photos used automatically if a product photo fails to load.
 window.CAMERA_IMAGE_FALLBACKS = [
-  "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=82",
-  "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=82",
-  "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=82",
-  "https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?auto=format&fit=crop&w=700&q=82",
+  "https://images.unsplash.com/photo-1762681290673-ba1ad4ea0875?auto=format&fit=crop&w=700&q=82",
+  "https://images.unsplash.com/photo-1626581806599-d12b0bbd4225?auto=format&fit=crop&w=700&q=82",
+  "https://images.unsplash.com/photo-1715869618915-a7bf6608d4c3?auto=format&fit=crop&w=700&q=82",
+  "https://images.unsplash.com/photo-1650017067760-f115df08b271?auto=format&fit=crop&w=700&q=82",
 ];

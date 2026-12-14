@@ -74,6 +74,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .product-dialog,
+  .product-dialog::backdrop {
+    transition: none;
+  }
   body.page-transition {
     animation: none;
   }
