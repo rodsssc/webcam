@@ -1,6 +1,6 @@
 (() => {
   // Products
-  const products = window.PRODUCTS || [];
+  let products = window.PRODUCTS || [];
 
   // Format Currency
   const money = (n) =>
@@ -9,6 +9,10 @@
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
+
+  const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character]);
 
   // Safely Read Local Storage
   const safeRead = (key, fallback) => {
@@ -64,6 +68,10 @@
 
   // Toast Notification
   function toast(message) {
+    if (typeof window.showWebcamToast === "function") {
+      window.showWebcamToast(message);
+      return;
+    }
     if (!toastEl) return;
 
     toastEl.textContent = message;
@@ -90,17 +98,17 @@
                 <a
                     class="product-image"
                     href="#products"
-                    aria-label="${p.name}"
+                    aria-label="${escapeHTML(p.name)}"
                 >
 
                     <img
-                        src="${p.image}"
-                        alt="${p.name}"
+                        src="${escapeHTML(p.image)}"
+                        alt="${escapeHTML(p.name)}"
                         loading="lazy"
                     >
 
                     <span class="product-badge">
-                        ${p.badge}
+                        ${p.stock === 0 ? "SOLD OUT" : escapeHTML(p.badge)}
                     </span>
 
                 </a>
@@ -108,7 +116,7 @@
 
                 <button
                     class="wish-button"
-                    aria-label="Add ${p.name} to favorites"
+                    aria-label="Add ${escapeHTML(p.name)} to favorites"
                     data-wish="${p.id}"
                 >
                     ♡
@@ -118,11 +126,11 @@
                 <div class="product-info">
 
                     <div class="product-category">
-                        ${p.category}
+                        ${escapeHTML(p.category)}
                     </div>
 
                     <div class="product-name">
-                        ${p.name}
+                        ${escapeHTML(p.name)}
                     </div>
 
                     <!-- Product Rating -->
@@ -158,7 +166,7 @@
                             class="view-product"
                             type="button"
                             data-view="${p.id}"
-                            aria-label="View product details for ${p.name}"
+                            aria-label="View product details for ${escapeHTML(p.name)}"
                         >
                             View <span>↗</span>
                         </button>
@@ -167,7 +175,8 @@
                         <button
                             class="add-button"
                             data-add="${p.id}"
-                            aria-label="Add ${p.name} to cart"
+                            ${p.stock === 0 ? "disabled" : ""}
+                            aria-label="Add ${escapeHTML(p.name)} to cart"
                         >
                             +
                         </button>
@@ -244,9 +253,18 @@
 
   // Add Product to Cart
   function add(id) {
+    const product = products.find((item) => item.id === id);
+    if (!product || product.stock === 0) {
+      toast("This webcam is currently out of stock.");
+      return;
+    }
     const item = cart.find((x) => x.id === id);
 
     if (item) {
+      if (product.stock && item.qty >= product.stock) {
+        toast("You’ve added all available stock to your cart.");
+        return;
+      }
       item.qty++;
     } else {
       cart.push({
@@ -314,7 +332,7 @@
                 <div class="cart-line">
 
                     <img
-                        src="${p.image}"
+                        src="${escapeHTML(p.image)}"
                         alt=""
                     >
 
@@ -323,7 +341,7 @@
                     <div>
 
                         <div class="cart-line-name">
-                            ${p.name}
+                            ${escapeHTML(p.name)}
                         </div>
 
                         <div class="cart-line-price">
@@ -510,4 +528,14 @@
   renderProducts();
 
   renderCart();
+
+  window.PRODUCTS_READY?.then((catalog) => {
+    if (!Array.isArray(catalog)) return;
+    products = catalog;
+    const activeIds = new Set(products.map((product) => product.id));
+    cart = cart.filter((item) => activeIds.has(item.id));
+    localStorage.setItem("orangeMarketCart", JSON.stringify(cart));
+    renderProducts();
+    renderCart();
+  });
 })();

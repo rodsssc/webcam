@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171717" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <title>Admin dashboard — Webcam Store</title>
+    <link rel="stylesheet" href="../css/storefront.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="stylesheet" href="../css/page-transition.css" />
+    <link rel="stylesheet" href="../css/notifications.css" />
+    <script src="../js/page-transition.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js" defer></script>
+    <script src="../js/toast.js" defer></script>
+    <script src="../js/admin-sidebar.js" defer></script>
+    <script src="../js/notifications.js" data-api-base="../../backend" defer></script>
+    <script src="../js/admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <div class="admin-access-check" id="admin-access-check">Verifying admin access…</div>
+    <div class="admin-layout" id="admin-layout" hidden>
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="admin-sidebar-header">
+          <a class="admin-brand" href="../index.html">
+            <span class="admin-brand-mark">W</span>
+            <span>webcam<span> store</span></span>
+          </a>
+          <button class="admin-sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="true" aria-label="Collapse sidebar"><span aria-hidden="true">‹</span></button>
+        </div>
+        <div class="admin-sidebar-label">STORE MANAGEMENT</div>
+        <nav class="admin-nav" aria-label="Admin navigation">
+          <a class="is-current" href="admin.html" aria-current="page"><span>▦</span> Overview</a>
+          <a href="admin-products.html"><span>□</span> Products</a>
+          <a href="../index.html"><span>↗</span> View storefront</a>
+        </nav>
+        <div class="admin-sidebar-note">School project dashboard<br />Webcam Store</div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div><span class="admin-kicker">ADMINISTRATION</span><h1>Overview</h1></div>
+          <div class="admin-top-actions">
+            <div class="notification-center" data-notification-center data-api-base="../../backend" hidden>
+              <button class="notification-trigger" type="button" data-notification-toggle aria-controls="notification-popover" aria-expanded="false" aria-label="Open notifications">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+                <span class="notification-count" data-notification-count hidden></span>
+              </button>
+              <section class="notification-popover" id="notification-popover" data-notification-panel hidden aria-label="Notifications">
+                <div class="notification-heading"><strong>Notifications</strong><button type="button" data-notification-read-all>Mark all read</button></div>
+                <div class="notification-list" data-notification-list></div>
+              </section>
+            </div>
+            <span class="admin-user-label" id="admin-user-label">Checking session…</span>
+            <button class="admin-logout" id="admin-logout" type="button" hidden>Log out</button>
+          </div>
+        </header>
+
+        <section class="admin-welcome">
+          <div>
+            <span class="admin-kicker">WEBCAM STORE</span>
+            <h2>Welcome, <span id="admin-name">Admin</span>.</h2>
+            <p>Track sales, orders, products, and customers at a glance.</p>
+          </div>
+          <span class="admin-welcome-icon" aria-hidden="true">✦</span>
+        </section>
+
+        <div class="admin-message" id="admin-message" role="status" aria-live="polite" hidden></div>
+
+        <section class="admin-stats" aria-label="Store statistics">
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">REGISTERED USERS</span>
+            <div class="admin-stat-value"><strong id="stat-users">—</strong><svg class="admin-sparkline" id="spark-users" viewBox="0 0 110 30" aria-hidden="true"><polyline /></svg></div>
+            <small>All customer accounts</small>
+          </article>
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">ADMIN ACCOUNTS</span>
+            <div class="admin-stat-value"><strong id="stat-admins">—</strong><svg class="admin-sparkline" id="spark-admins" viewBox="0 0 110 30" aria-hidden="true"><polyline /></svg></div>
+            <small>Accounts with admin access</small>
+          </article>
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">CUSTOMER ACCOUNTS</span>
+            <div class="admin-stat-value"><strong id="stat-customers">—</strong><svg class="admin-sparkline" id="spark-customers" viewBox="0 0 110 30" aria-hidden="true"><polyline /></svg></div>
+            <small>Accounts with user access</small>
+          </article>
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">ACTIVE PRODUCTS</span>
+            <div class="admin-stat-value"><strong id="stat-products">—</strong><svg class="admin-sparkline" id="spark-products" viewBox="0 0 110 30" aria-hidden="true"><polyline /></svg></div>
+            <small>Products available · stock per product</small>
+          </article>
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">TOTAL ORDERS</span>
+            <div class="admin-stat-value"><strong id="stat-orders">—</strong><svg class="admin-sparkline" id="spark-orders" viewBox="0 0 110 30" aria-hidden="true"><polyline /></svg></div>
+            <small>Saved checkout orders</small>
+          </article>
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">PENDING ORDERS</span>
+            <div class="admin-stat-value"><strong id="stat-pending">—</strong><svg class="admin-sparkline" id="spark-pending" viewBox="0 0 110 30" aria-hidden="true"><polyline /></svg></div>
+            <small>Waiting for confirmation</small>
+          </article>
+          <article class="admin-stat-card admin-sales-stat">
+            <span class="admin-stat-label">COMPLETED COD SALES</span>
+            <div class="admin-stat-value"><strong id="stat-sales">—</strong><svg class="admin-sparkline" id="spark-sales" viewBox="0 0 110 30" aria-hidden="true"><polyline /></svg></div>
+            <small>Delivered and paid orders</small>
+          </article>
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">DELIVERED ORDERS</span>
+            <div class="admin-stat-value"><strong id="stat-delivered">—</strong></div>
+            <small>Completed cash-on-delivery orders</small>
+          </article>
+        </section>
+
+        <section class="admin-charts" aria-label="Store charts">
+          <article class="admin-panel admin-chart-panel admin-sales-chart-panel">
+            <div class="admin-panel-heading"><div><span class="admin-kicker">LAST SIX MONTHS</span><h2>Completed COD sales</h2></div><span class="admin-chart-note">Delivered and paid</span></div>
+            <div class="admin-chart admin-sales-chart" id="sales-chart" role="img" aria-label="Line chart of completed cash-on-delivery sales by month"></div>
+          </article>
+          <article class="admin-panel admin-chart-panel">
+            <div class="admin-panel-heading"><div><span class="admin-kicker">LAST SIX MONTHS</span><h2>Orders placed</h2></div></div>
+            <div class="admin-chart" id="orders-chart" role="img" aria-label="Bar chart of orders placed by month"></div>
+          </article>
+          <article class="admin-panel admin-chart-panel">
+            <div class="admin-panel-heading"><div><span class="admin-kicker">ACCOUNT MIX</span><h2>Users by role</h2></div></div>
+            <div class="admin-chart" id="accounts-chart" role="img" aria-label="Doughnut chart of customer and admin accounts"></div>
+          </article>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="recent-users-heading">
+          <div class="admin-panel-heading">
+            <div><span class="admin-kicker">ACCOUNTS</span><h2 id="recent-users-heading">Recent users</h2></div>
+            <span class="admin-count" id="recent-user-count">—</span>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+              <tbody id="recent-users">
+                <tr><td colspan="4" class="admin-table-message">Loading user accounts…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="admin-panel-footnote">This page only shows account information. Passwords are never displayed.</p>
+        </section>
+
+        <section class="admin-panel admin-lower-panel" aria-labelledby="orders-heading">
+          <div class="admin-panel-heading">
+            <div><span class="admin-kicker">FULFILLMENT</span><h2 id="orders-heading">Recent orders</h2></div>
+            <span class="admin-count" id="recent-order-count">—</span>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Order</th><th>Customer</th><th>Delivery</th><th>Total</th><th>Status</th><th>Update</th></tr></thead>
+              <tbody id="recent-orders"><tr><td colspan="6" class="admin-table-message">Loading orders…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="admin-panel-footnote">Orders use cash on delivery. Mark a COD order as paid when it is delivered.</p>
+        </section>
+
+      </main>
+    </div>
+    <dialog class="admin-dialog admin-order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+      <div class="admin-order-dialog-content">
+        <div class="admin-dialog-heading">
+          <div><span class="admin-kicker">ORDER DETAILS</span><h2 id="order-dialog-title">Order</h2></div>
+          <button class="admin-dialog-close" id="close-order-dialog" type="button" aria-label="Close order details">×</button>
+        </div>
+        <div class="admin-order-details" id="order-details"></div>
+        <div class="admin-dialog-actions"><button class="admin-dialog-cancel" id="done-order-dialog" type="button">Done</button></div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

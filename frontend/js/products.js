@@ -1,11 +1,5 @@
-/*
-  EDIT YOUR PRODUCTS IN THIS FILE.
-
-  Copy one product object, paste it into the list, then change its values.
-  Keep each id unique. Prices are numbers in Philippine pesos (no ₱ sign).
-  For a product photo, paste an image URL into image, or use a local path
-  such as "images/my-product.jpg".
-*/
+/* Fallback catalog for the front end. The database catalog takes priority when available.
+   Edit product details and stock in MySQL; commerce.sql inserts the starter products. */
 window.PRODUCTS = [
   {
     id: 1, // Unique number for this product
@@ -172,3 +166,14 @@ window.CAMERA_IMAGE_FALLBACKS = [
   "https://images.unsplash.com/photo-1715869618915-a7bf6608d4c3?auto=format&fit=crop&w=700&q=82",
   "https://images.unsplash.com/photo-1650017067760-f115df08b271?auto=format&fit=crop&w=700&q=82",
 ];
+
+const catalogUrl = new URL("../../backend/catalog/list.php", document.currentScript.src);
+window.PRODUCTS_READY = fetch(catalogUrl, { cache: "no-store" })
+  .then((response) => (response.ok ? response.json() : null))
+  .then((data) => {
+    if (Array.isArray(data?.products)) {
+      window.PRODUCTS = data.products;
+    }
+    return window.PRODUCTS;
+  })
+  .catch(() => window.PRODUCTS);

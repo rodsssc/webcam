@@ -113,6 +113,19 @@
   .top-inner > div {
     display: none;
   }
+  .top-inner > .account-controls {
+    display: flex;
+    gap: 10px;
+  }
+  .top-inner > span {
+    display: none;
+  }
+  .account-controls > i,
+  .account-controls > a[href="#help"],
+  .account-controls > a[href="#seller"],
+  .account-controls > span:not(#account-greeting) {
+    display: none;
+  }
   .header-main {
     height: 70px;
     gap: 13px;
@@ -136,7 +149,23 @@
     align-content: center;
   }
   .header-cart {
+    order: 2;
     margin-left: auto;
+  }
+  .store-login-cta {
+    order: 1;
+    margin-left: auto;
+    padding: 8px 11px;
+  }
+  .store-account {
+    order: 1;
+    margin-left: auto;
+  }
+  .account-name {
+    max-width: 76px;
+  }
+  .account-menu {
+    right: -38px;
   }
   .cart-label {
     display: none;

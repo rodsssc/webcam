@@ -77,6 +77,16 @@ button {
 .footer-col a:hover {
   color: var(--orange);
 }
+.topline-logout {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.topline-logout:hover {
+  color: var(--ink);
+}
 .top-inner i {
   width: 1px;
   height: 13px;
@@ -127,6 +137,147 @@ button {
 .search-area {
   flex: 1;
   max-width: 660px;
+}
+.store-login-cta {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: 1px solid #171717;
+  border-radius: 5px;
+  color: #171717;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
+.store-login-cta:hover {
+  background: #171717;
+  color: #fff;
+}
+.store-account {
+  position: relative;
+  flex-shrink: 0;
+  color: #171717;
+}
+.store-account[hidden] {
+  display: none;
+}
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 7px 4px 4px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background: transparent;
+  color: inherit;
+}
+.account-trigger:hover,
+.account-trigger[aria-expanded="true"] {
+  border-color: #e5e5e5;
+  background: #fafafa;
+}
+.account-avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  background: #f4f4f4;
+  color: #171717;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.account-chevron {
+  margin-left: 1px;
+  color: #777;
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+.account-trigger[aria-expanded="true"] .account-chevron {
+  transform: rotate(180deg);
+}
+.account-name {
+  max-width: 120px;
+  overflow: hidden;
+  color: #333;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 9px);
+  right: 0;
+  width: 220px;
+  padding: 8px;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 32px #0000001c;
+  transform-origin: top right;
+  animation: account-menu-in 0.16s ease both;
+}
+.account-menu[hidden] {
+  display: none;
+}
+@keyframes account-menu-in {
+  from { opacity: 0; transform: translateY(-5px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.account-menu-user {
+  display: grid;
+  gap: 4px;
+  padding: 9px 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+.account-menu-user b {
+  overflow: hidden;
+  color: #171717;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-menu-user small {
+  overflow: hidden;
+  color: #777;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-menu-link {
+  display: block;
+  margin-top: 5px;
+  padding: 10px;
+  border-radius: 5px;
+  color: #333;
+  font-size: 11px;
+  font-weight: 600;
+}
+.account-menu-link:hover { background: #f3f3f3; }
+.account-menu-link[hidden] { display: none; }
+.account-menu-logout {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #333;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+}
+.account-menu-logout:hover {
+  background: #171717;
+  color: white;
+}
+.account-menu-logout:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 .search-box {
   height: 43px;
@@ -197,6 +348,11 @@ button {
 .header-cart svg {
   width: 24px;
   height: 24px;
+}
+.add-button:disabled,
+.product-detail-add:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 .cart-count {
   position: absolute;

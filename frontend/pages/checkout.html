@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../css/checkout.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
     <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/page-transition.css" />
     <script src="../js/page-transition.js" defer></script>
   </head>
 
@@ -240,95 +241,22 @@
                 How would you like to pay?
               </h2>
 
-              <!-- Payment Options -->
+              <!-- School project checkout supports cash on delivery. -->
               <div class="payment-options">
-                <!-- Cash on Delivery -->
                 <label class="payment-option">
-                  <input type="radio" name="payment" value="cod" checked />
+                  <input type="radio" name="payment" value="cod" checked disabled />
 
                   <span>
                     <b>Cash on delivery</b>
 
-                    <small> Pay when your parcel arrives </small>
+                    <small>Pay when your parcel arrives. Online card and wallet payments are not enabled.</small>
                   </span>
                 </label>
-
-                <!-- Credit or Debit Card -->
-                <label class="payment-option">
-                  <input type="radio" name="payment" value="card" />
-
-                  <span>
-                    <b>Credit or debit card</b>
-
-                    <small> Visa, Mastercard &amp; more </small>
-                  </span>
-                </label>
-
-                <!-- E-Wallet -->
-                <label class="payment-option">
-                  <input type="radio" name="payment" value="wallet" />
-
-                  <span>
-                    <b>E-wallet</b>
-
-                    <small> GCash, Maya &amp; more </small>
-                  </span>
-                </label>
-
-                <!-- Online Banking -->
-                <label class="payment-option">
-                  <input type="radio" name="payment" value="bank" />
-
-                  <span>
-                    <b>Online banking</b>
-
-                    <small> Pay securely via your bank </small>
-                  </span>
-                </label>
-              </div>
-
-              <!-- Card Details -->
-              <div class="field-grid card-details" id="card-details">
-                <!-- Card Number -->
-                <div class="field full">
-                  <label for="card-number"> Card number </label>
-
-                  <input
-                    id="card-number"
-                    inputmode="numeric"
-                    autocomplete="cc-number"
-                    placeholder="0000 0000 0000 0000"
-                    pattern="[0-9 ]{12,23}"
-                  />
-                </div>
-
-                <!-- Expiry Date -->
-                <div class="field">
-                  <label for="card-expiry"> Expiry date </label>
-
-                  <input
-                    id="card-expiry"
-                    autocomplete="cc-exp"
-                    placeholder="MM / YY"
-                  />
-                </div>
-
-                <!-- Security Code -->
-                <div class="field">
-                  <label for="card-cvc"> Security code </label>
-
-                  <input
-                    id="card-cvc"
-                    inputmode="numeric"
-                    autocomplete="cc-csc"
-                    placeholder="CVC"
-                  />
-                </div>
               </div>
 
               <!-- Form Error -->
               <p class="form-error" id="form-error">
-                Please add all required card details to continue.
+                Please check your delivery details and try again.
               </p>
 
               <!-- Place Order Button -->
@@ -340,7 +268,7 @@
               <!-- Checkout Disclaimer -->
               <p class="checkout-fine">
                 By placing your order, you agree to our shop’s terms. This demo
-                doesn’t process real payments.
+                accepts cash on delivery only. No online payment details are collected.
               </p>
             </section>
           </form>
@@ -394,6 +322,7 @@
     </main>
 
     <!-- JavaScript Files -->
+    <script src="../js/toast.js"></script>
     <script src="../js/products.js"></script>
     <script src="../js/checkout.js"></script>
   </body>

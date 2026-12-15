@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="css/storefront.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/page-transition.css" />
+    <link rel="stylesheet" href="css/notifications.css" />
     <script src="js/page-transition.js" defer></script>
   </head>
 
@@ -36,7 +38,10 @@
           Get ₱100 off your first order
         </span>
 
-        <div>
+        <div class="account-controls">
+          <a href="pages/register.html" id="register-link">Create account</a>
+          <i></i>
+
           <a href="#help">Help center</a>
           <i></i>
 
@@ -97,6 +102,35 @@
             </button>
           </form>
 
+        </div>
+
+        <a class="store-login-cta" href="pages/login.html" id="login-link">Log in</a>
+
+        <div class="store-account" id="store-account" hidden>
+          <button class="account-trigger" id="account-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu" aria-label="Open account menu">
+            <span class="account-avatar" id="account-avatar" aria-hidden="true">?</span>
+            <span class="account-name" id="account-name"></span>
+            <span class="account-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="account-menu" id="account-menu" hidden>
+            <div class="account-menu-user">
+              <b id="account-menu-name"></b>
+              <small id="account-menu-email"></small>
+            </div>
+            <a class="account-menu-link" id="admin-dashboard-link" href="pages/admin.html" hidden>Admin dashboard</a>
+            <button class="account-menu-logout" id="logout-button" type="button">Log out</button>
+          </div>
+        </div>
+
+        <div class="notification-center" data-notification-center data-api-base="../backend" hidden>
+          <button class="notification-trigger" type="button" data-notification-toggle aria-controls="notification-popover" aria-expanded="false" aria-label="Open notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+            <span class="notification-count" data-notification-count hidden></span>
+          </button>
+          <section class="notification-popover" id="notification-popover" data-notification-panel hidden aria-label="Notifications">
+            <div class="notification-heading"><strong>Notifications</strong><button type="button" data-notification-read-all>Mark all read</button></div>
+            <div class="notification-list" data-notification-list></div>
+          </section>
         </div>
 
         <!-- Shopping Cart Button -->
@@ -497,9 +531,12 @@
     </dialog>
 
     <!-- JavaScript Files -->
+  <script src="js/toast.js"></script>
   <script src="js/products.js"></script>
   <script src="js/hero-carousel.js"></script>
   <script src="js/product-modal.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+  <script src="js/notifications.js" data-api-base="../backend"></script>
   </body>
 </html>

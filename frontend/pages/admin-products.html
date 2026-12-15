@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171717" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <title>Products — Webcam Store Admin</title>
+    <link rel="stylesheet" href="../css/storefront.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="stylesheet" href="../css/page-transition.css" />
+    <link rel="stylesheet" href="../css/notifications.css" />
+    <script src="../js/page-transition.js" defer></script>
+    <script src="../js/toast.js" defer></script>
+    <script src="../js/admin-sidebar.js" defer></script>
+    <script src="../js/notifications.js" data-api-base="../../backend" defer></script>
+    <script src="../js/admin-products.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <div class="admin-access-check" id="products-access-check">Verifying admin access…</div>
+    <div class="admin-layout" id="products-layout" hidden>
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="admin-sidebar-header">
+          <a class="admin-brand" href="../index.html">
+            <span class="admin-brand-mark">W</span>
+            <span>webcam<span> store</span></span>
+          </a>
+          <button class="admin-sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="true" aria-label="Collapse sidebar"><span aria-hidden="true">‹</span></button>
+        </div>
+        <div class="admin-sidebar-label">STORE MANAGEMENT</div>
+        <nav class="admin-nav" aria-label="Admin navigation">
+          <a href="admin.html"><span>▦</span> Overview</a>
+          <a class="is-current" href="admin-products.html" aria-current="page"><span>□</span> Products</a>
+          <a href="../index.html"><span>↗</span> View storefront</a>
+        </nav>
+        <div class="admin-sidebar-note">School project dashboard<br />Webcam Store</div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div><span class="admin-kicker">CATALOG MANAGEMENT</span><h1>Products</h1></div>
+          <div class="admin-top-actions">
+            <div class="notification-center" data-notification-center data-api-base="../../backend" hidden>
+              <button class="notification-trigger" type="button" data-notification-toggle aria-controls="notification-popover" aria-expanded="false" aria-label="Open notifications">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+                <span class="notification-count" data-notification-count hidden></span>
+              </button>
+              <section class="notification-popover" id="notification-popover" data-notification-panel hidden aria-label="Notifications">
+                <div class="notification-heading"><strong>Notifications</strong><button type="button" data-notification-read-all>Mark all read</button></div>
+                <div class="notification-list" data-notification-list></div>
+              </section>
+            </div>
+            <span class="admin-user-label" id="products-admin-name">Admin</span>
+            <button class="admin-logout" id="products-logout" type="button">Log out</button>
+          </div>
+        </header>
+
+        <section class="admin-panel" aria-labelledby="products-heading">
+          <div class="admin-panel-heading">
+            <div><span class="admin-kicker">WEBCAM STORE CATALOG</span><h2 id="products-heading">Manage products</h2></div>
+            <button class="admin-small-button" id="add-product" type="button">Add product</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Product</th><th>Price</th><th>Available stock</th><th>Actions</th></tr></thead>
+              <tbody id="admin-products"><tr><td colspan="4" class="admin-table-message">Loading products…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="admin-panel-footnote">Product edits update the storefront. Removed products are hidden from sale while old order records are kept.</p>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="admin-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+      <form id="product-form">
+        <div class="admin-dialog-heading">
+          <div><span class="admin-kicker">STORE CATALOG</span><h2 id="product-dialog-title">Add product</h2></div>
+          <button class="admin-dialog-close" id="close-product-dialog" type="button" aria-label="Close">×</button>
+        </div>
+        <input type="hidden" name="id" />
+        <div class="admin-product-fields">
+          <label>Product name<input name="name" type="text" minlength="2" maxlength="160" required /></label>
+          <label>Category<input name="category" type="text" maxlength="80" value="Webcams" required /></label>
+          <label>Price (₱)<input name="price" type="number" min="0.01" max="10000000" step="0.01" required /></label>
+          <label>Previous price (₱)<input name="oldPrice" type="number" min="0" max="10000000" step="0.01" value="0" required /></label>
+          <label>Photo URL<input name="image" type="url" pattern="https://.+" placeholder="https://…" required /></label>
+          <label>Badge<input name="badge" type="text" maxlength="60" placeholder="NEW" /></label>
+          <label>Stock<input name="stock" type="number" min="0" max="100000" step="1" required /></label>
+        </div>
+        <p class="admin-dialog-error" id="product-form-error" role="status" hidden></p>
+        <div class="admin-dialog-actions">
+          <button class="admin-dialog-cancel" id="cancel-product-dialog" type="button">Cancel</button>
+          <button class="admin-small-button" id="save-product" type="submit">Save product</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

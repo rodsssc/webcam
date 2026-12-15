@@ -309,3 +309,11 @@
 .form-error.visible {
   display: block;
 }
+.checkout-empty-message {
+  padding: 20px 0;
+  color: #888;
+  font-size: 11px;
+}
+.place-order:disabled {
+  cursor: not-allowed;
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151719" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <title>Log in — Webcam Store</title>
+    <link rel="stylesheet" href="../css/storefront.css" />
+    <link rel="stylesheet" href="../css/checkout.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/register.css" />
+    <link rel="stylesheet" href="../css/page-transition.css" />
+    <script src="../js/page-transition.js" defer></script>
+    <script src="../js/toast.js" defer></script>
+    <script src="../js/login.js" defer></script>
+  </head>
+  <body class="page-transition">
+    <header class="checkout-header">
+      <div class="wrap header-main">
+        <a class="brand" href="../index.html" aria-label="Webcam Store home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36">
+              <path d="M7 13h22l-2 17H9L7 13Z" fill="currentColor" />
+              <path d="M13 14V9a5 5 0 0 1 10 0v5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="m14 22 3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-name">webcam<span> store</span></span>
+        </a>
+        <a class="register-back" href="../index.html">← Back to the store</a>
+      </div>
+    </header>
+
+    <main class="checkout-page register-page">
+      <div class="register-wrap">
+        <section class="register-card" aria-labelledby="login-heading">
+          <div class="eyebrow"><span class="spark">✦</span> WELCOME BACK</div>
+          <h1 id="login-heading">Log in to your account</h1>
+          <p class="register-intro">Sign in to continue shopping at Webcam Store.</p>
+
+          <form id="login-form" class="register-form">
+            <div class="field">
+              <label for="login-email">Email address</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+            </div>
+            <button class="button register-submit" id="login-submit" type="submit">Log in <span>↗</span></button>
+            <p class="register-status" id="login-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="register-footnote">New to Webcam Store? <a href="register.html">Create an account</a></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
